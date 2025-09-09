@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Script de Atendimento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .copy-btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .copy-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .copy-btn:hover {
+            background-color: #218838;
+        }
+        .copy-message {
+            margin-top: 10px;
+            color: #28a745;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .copy-message.visible {
+            opacity: 1;
+        }
+        .lan-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        .lan-group label {
+            flex-shrink: 0;
+        }
+        .lan-group input[type="checkbox"] {
+            width: auto;
+        }
+        .lan-group select {
+            width: auto;
+            flex-grow: 1;
+        }
+        .sem-cabos-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .sem-cabos-group input[type="checkbox"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador de Script de Atendimento</h1>
+    <div class="form-group">
+        <label for="snOnu">SN ONU:</label>
+        <input type="text" id="snOnu">
+    </div>
+    <div class="form-group">
+        <label for="pppoe">PPPoE:</label>
+        <input type="text" id="pppoe">
+    </div>
+
+    <div class="form-group">
+        <label for="slot">Slot:</label>
+        <input type="text" id="slot">
+    </div>
+    <div class="form-group">
+        <label for="pon">PON:</label>
+        <input type="text" id="pon">
+    </div>
+    
+    <div class="form-group">
+        <label for="sinal">Sinal:</label>
+        <input type="text" id="sinal" placeholder="-20.5 dBm">
+    </div>
+    <div class="form-group">
+        <label for="sinalRetorno">Sinal de Retorno:</label>
+        <input type="text" id="sinalRetorno" placeholder="-20.5 dBm">
+    </div>
+    <div class="form-group">
+        <label for="pppoeStatus">Status PPPoE:</label>
+        <select id="pppoeStatus">
+            <option value="Ativo">Ativo</option>
+            <option value="Inativo">Inativo</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="acessoRemoto1">Tipo de Equipamento (1º ponto):</label>
+        <select id="acessoRemoto1">
+            <option value="ONU + Roteador">ONU + Roteador</option>
+            <option value="ONT">ONT</option>
+        </select>
+    </div>
+
+    <div id="modeloONU1Field" class="form-group">
+        <label for="modeloONU1">Modelo da ONU:</label>
+        <input type="text" id="modeloONU1">
+    </div>
+
+    <div id="modeloRoteador1Field" class="form-group">
+        <label for="modeloRoteador1">Modelo do Roteador:</label>
+        <input type="text" id="modeloRoteador1">
+    </div>
+    
+    <div id="modeloONT1Field" class="form-group" style="display: none;">
+        <label for="modeloONT1">Modelo da ONT:</label>
+        <input type="text" id="modeloONT1">
+    </div>
+
+    <div class="form-group">
+        <label>Cabos LAN:</label>
+        <div class="lan-group">
+            <input type="checkbox" id="lan1" name="lan"><label for="lan1">LAN1</label>
+            <select id="velocidade1" style="display:none;">
+                <option value="10Mbps">10Mbps</option>
+                <option value="100Mbps">100Mbps</option>
+                <option value="1000Mbps">1000Mbps</option>
+            </select>
+        </div>
+        <div class="lan-group">
+            <input type="checkbox" id="lan2" name="lan"><label for="lan2">LAN2</label>
+            <select id="velocidade2" style="display:none;">
+                <option value="10Mbps">10Mbps</option>
+                <option value="100Mbps">100Mbps</option>
+                <option value="1000Mbps">1000Mbps</option>
+            </select>
+        </div>
+        <div class="lan-group">
+            <input type="checkbox" id="lan3" name="lan"><label for="lan3">LAN3</label>
+            <select id="velocidade3" style="display:none;">
+                <option value="10Mbps">10Mbps</option>
+                <option value="100Mbps">100Mbps</option>
+                <option value="1000Mbps">1000Mbps</option>
+            </select>
+        </div>
+        <div class="lan-group">
+            <input type="checkbox" id="lan4" name="lan"><label for="lan4">LAN4</label>
+            <select id="velocidade4" style="display:none;">
+                <option value="10Mbps">10Mbps</option>
+                <option value="100Mbps">100Mbps</option>
+                <option value="1000Mbps">1000Mbps</option>
+            </select>
+        </div>
+        <div class="sem-cabos-group">
+            <input type="checkbox" id="semCabos"><label for="semCabos">Sem cabos</label>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="pontoAdicional">Pontos Adicionais:</label>
+        <select id="pontoAdicional">
+            <option value="Não">Não</option>
+            <option value="Sim">Sim</option>
+        </select>
+    </div>
+    
+    <div id="additionalFields" style="display:none;">
+        <div class="form-group">
+            <label for="isMesh">É um sistema Mesh?</label>
+            <select id="isMesh">
+                <option value="Não">Não</option>
+                <option value="Sim">Sim</option>
+            </select>
+        </div>
+        
+        <div class="form-group" id="meshTypeField" style="display: none;">
+            <label for="meshType">Conexão Mesh:</label>
+            <select id="meshType">
+                <option value="via cabo">via cabo</option>
+                <option value="via wireless">via wireless</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="numPontos">Quantidade:</label>
+            <select id="numPontos">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+        <div id="dynamicFields"></div>
+    </div>
+
+    <div class="copy-btn-container">
+        <button class="copy-btn" onclick="copyScript()">Copiar Script Preenchido</button>
+        <div id="copy-message" class="copy-message">Copiado!</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const acessoRemoto1Select = document.getElementById('acessoRemoto1');
+        const modeloONU1Field = document.getElementById('modeloONU1Field');
+        const modeloRoteador1Field = document.getElementById('modeloRoteador1Field');
+        const modeloONT1Field = document.getElementById('modeloONT1Field');
+        const pontoAdicionalSelect = document.getElementById('pontoAdicional');
+        const additionalFieldsContainer = document.getElementById('additionalFields');
+        const numPontosSelect = document.getElementById('numPontos');
+        const dynamicFieldsContainer = document.getElementById('dynamicFields');
+        const isMeshSelect = document.getElementById('isMesh');
+        const meshTypeField = document.getElementById('meshTypeField');
+
+        // Initial state for "acessoRemoto1"
+        if (acessoRemoto1Select.value === 'ONU + Roteador') {
+            modeloONU1Field.style.display = 'block';
+            modeloRoteador1Field.style.display = 'block';
+            modeloONT1Field.style.display = 'none';
+        } else if (acessoRemoto1Select.value === 'ONT') {
+            modeloONU1Field.style.display = 'none';
+            modeloRoteador1Field.style.display = 'none';
+            modeloONT1Field.style.display = 'block';
+        }
+
+        acessoRemoto1Select.addEventListener('change', function() {
+            if (this.value === 'ONU + Roteador') {
+                modeloONU1Field.style.display = 'block';
+                modeloRoteador1Field.style.display = 'block';
+                modeloONT1Field.style.display = 'none';
+            } else if (this.value === 'ONT') {
+                modeloONU1Field.style.display = 'none';
+                modeloRoteador1Field.style.display = 'none';
+                modeloONT1Field.style.display = 'block';
+            }
+        });
+
+        pontoAdicionalSelect.addEventListener('change', function() {
+            if (this.value === 'Sim') {
+                additionalFieldsContainer.style.display = 'block';
+                isMeshSelect.value = 'Não'; // Reset mesh option
+                meshTypeField.style.display = 'none'; // Hide mesh type
+                generateDynamicFields(numPontosSelect.value);
+            } else {
+                additionalFieldsContainer.style.display = 'none';
+                dynamicFieldsContainer.innerHTML = '';
+            }
+        });
+        
+        numPontosSelect.addEventListener('change', function() {
+            generateDynamicFields(this.value);
+        });
+
+        isMeshSelect.addEventListener('change', function() {
+            if (this.value === 'Sim') {
+                meshTypeField.style.display = 'block';
+            } else {
+                meshTypeField.style.display = 'none';
+            }
+        });
+
+        function generateDynamicFields(num) {
+            dynamicFieldsContainer.innerHTML = '';
+            for (let i = 1; i <= parseInt(num); i++) {
+                const fieldHTML = `
+                    <div class="form-group">
+                        <label for="modeloPonto${i}">Modelo do Roteador (Ponto ${i}):</label>
+                        <input type="text" id="modeloPonto${i}">
+                    </div>
+                `;
+                dynamicFieldsContainer.innerHTML += fieldHTML;
+            }
+        }
+        
+        document.getElementById('lan1').addEventListener('change', function() {
+            document.getElementById('velocidade1').style.display = this.checked ? 'inline-block' : 'none';
+            if (this.checked) document.getElementById('semCabos').checked = false;
+        });
+        document.getElementById('lan2').addEventListener('change', function() {
+            document.getElementById('velocidade2').style.display = this.checked ? 'inline-block' : 'none';
+            if (this.checked) document.getElementById('semCabos').checked = false;
+        });
+        document.getElementById('lan3').addEventListener('change', function() {
+            document.getElementById('velocidade3').style.display = this.checked ? 'inline-block' : 'none';
+            if (this.checked) document.getElementById('semCabos').checked = false;
+        });
+        document.getElementById('lan4').addEventListener('change', function() {
+            document.getElementById('velocidade4').style.display = this.checked ? 'inline-block' : 'none';
+            if (this.checked) document.getElementById('semCabos').checked = false;
+        });
+        document.getElementById('semCabos').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('lan1').checked = false;
+                document.getElementById('lan2').checked = false;
+                document.getElementById('lan3').checked = false;
+                document.getElementById('lan4').checked = false;
+                document.getElementById('velocidade1').style.display = 'none';
+                document.getElementById('velocidade2').style.display = 'none';
+                document.getElementById('velocidade3').style.display = 'none';
+                document.getElementById('velocidade4').style.display = 'none';
+            }
+        });
+    });
+
+    function copyScript() {
+        const snOnu = document.getElementById('snOnu').value;
+        const pppoe = document.getElementById('pppoe').value;
+        const slot = document.getElementById('slot').value;
+        const pon = document.getElementById('pon').value;
+        const sinal = document.getElementById('sinal').value;
+        const sinalRetorno = document.getElementById('sinalRetorno').value;
+        const pppoeStatus = document.getElementById('pppoeStatus').value;
+        const acessoRemoto1 = document.getElementById('acessoRemoto1').value;
+        
+        let modeloRemoto1Text = '';
+        if (acessoRemoto1 === 'ONU + Roteador') {
+            const modeloONU1 = document.getElementById('modeloONU1').value;
+            const modeloRoteador1 = document.getElementById('modeloRoteador1').value;
+            if (modeloONU1 || modeloRoteador1) {
+                modeloRemoto1Text = ` (ONU: ${modeloONU1} / Roteador: ${modeloRoteador1})`;
+            }
+        } else if (acessoRemoto1 === 'ONT') {
+            const modeloONT1 = document.getElementById('modeloONT1').value;
+            if (modeloONT1) {
+                modeloRemoto1Text = ` (ONT: ${modeloONT1})`;
+            }
+        }
+
+        let cabosText = '';
+        if (document.getElementById('semCabos').checked) {
+            cabosText = 'Sem cabos';
+        } else {
+            const cabos = [];
+            if (document.getElementById('lan1').checked) {
+                cabos.push(`LAN1 (${document.getElementById('velocidade1').value})`);
+            }
+            if (document.getElementById('lan2').checked) {
+                cabos.push(`LAN2 (${document.getElementById('velocidade2').value})`);
+            }
+            if (document.getElementById('lan3').checked) {
+                cabos.push(`LAN3 (${document.getElementById('velocidade3').value})`);
+            }
+            if (document.getElementById('lan4').checked) {
+                cabos.push(`LAN4 (${document.getElementById('velocidade4').value})`);
+            }
+            cabosText = cabos.join(' / ');
+        }
+        
+        let additionalPointsText = '';
+        const pontoAdicional = document.getElementById('pontoAdicional').value;
+        if (pontoAdicional === 'Sim') {
+            const isMesh = document.getElementById('isMesh').value;
+            let meshInfo = '';
+            if (isMesh === 'Sim') {
+                const meshType = document.getElementById('meshType').value;
+                meshInfo = `\nMesh: ${isMesh} (${meshType})`;
+            }
+            
+            const numPontos = parseInt(document.getElementById('numPontos').value);
+            let pontosModelosText = '';
+            for (let i = 1; i <= numPontos; i++) {
+                const modeloPonto = document.getElementById(`modeloPonto${i}`).value;
+                if (modeloPonto) {
+                    pontosModelosText += `\nPonto ${i}: ${modeloPonto}`;
+                }
+            }
+
+            additionalPointsText = `
+Pontos Adicionais: ${pontoAdicional}${meshInfo}${pontosModelosText}`;
+
+        } else {
+            additionalPointsText = `
+Pontos Adicionais: ${pontoAdicional}`;
+        }
+
+        let scriptText = `
+SN ONU: ${snOnu}
+PPPoE: ${pppoe}
+Slot: ${slot}
+PON: ${pon}
+Sinal: ${sinal}
+Sinal de retorno: ${sinalRetorno}
+Status PPPoE: ${pppoeStatus}
+Cabos: ${cabosText}
+Acesso Remoto (1º ponto): ${acessoRemoto1}${modeloRemoto1Text}
+${additionalPointsText.trim()}
+`;
+
+        const tempTextArea = document.createElement('textarea');
+        tempTextArea.value = scriptText.trim();
+        document.body.appendChild(tempTextArea);
+        tempTextArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextArea);
+
+        const message = document.getElementById('copy-message');
+        message.classList.add('visible');
+        setTimeout(() => {
+            message.classList.remove('visible');
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
