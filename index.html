@@ -3,25 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Script de Atendimento</title>
+    <title>TRIAGEM-TORRE</title>
     <style>
+        /* Tema Escuro / Azul */
+        :root {
+            --dark-blue-bg: #1a237e; /* Fundo azul escuro */
+            --dark-container-bg: #2c387e; /* Fundo do contêiner mais claro que o principal */
+            --text-color: #e8eaf6; /* Texto claro */
+            --highlight-color: #4fc3f7; /* Azul claro para destaque e títulos */
+            --input-bg: #3f51b5; /* Fundo dos inputs */
+            --input-border: #9fa8da; /* Borda dos inputs */
+            --copy-btn-bg: #4caf50; /* Botão Copiar (Verde para manter a ação de sucesso) */
+            --copy-btn-hover: #388e3c;
+            --box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
+            background-color: var(--dark-blue-bg);
+            color: var(--text-color);
             margin: 0;
             padding: 20px;
         }
         .container {
-            background-color: #fff;
+            background-color: var(--dark-container-bg);
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--box-shadow);
             max-width: 600px;
             margin: auto;
         }
         h1 {
-            color: #0056b3;
+            color: var(--highlight-color);
             text-align: center;
         }
         .form-group {
@@ -34,17 +47,31 @@
         }
         input[type="text"], select {
             width: 100%;
-            padding: 8px;
+            padding: 10px; /* Um pouco mais de padding */
             box-sizing: border-box;
-            border: 1px solid #ccc;
+            border: 1px solid var(--input-border);
             border-radius: 4px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
         }
+        /* Cor de fundo para as opções do select no Firefox */
+        select {
+             -moz-appearance: none;
+             -webkit-appearance: none;
+             appearance: none;
+        }
+        /* Estilizando o placeholder */
+        input::placeholder {
+            color: #bbdefb; /* Cor clara para o placeholder */
+            opacity: 0.7;
+        }
+
         .copy-btn-container {
             text-align: center;
             margin-top: 20px;
         }
         .copy-btn {
-            background-color: #28a745;
+            background-color: var(--copy-btn-bg);
             color: white;
             padding: 10px 20px;
             border: none;
@@ -54,11 +81,11 @@
             transition: background-color 0.3s ease;
         }
         .copy-btn:hover {
-            background-color: #218838;
+            background-color: var(--copy-btn-hover);
         }
         .copy-message {
             margin-top: 10px;
-            color: #28a745;
+            color: var(--copy-btn-bg);
             font-weight: bold;
             opacity: 0;
             transition: opacity 0.3s ease;
@@ -91,12 +118,18 @@
         .sem-cabos-group input[type="checkbox"] {
             width: auto;
         }
+        /* Estilo para campos gerados dinamicamente, mantendo o tema */
+        #dynamicFields input[type="text"] {
+            /* Usa as mesmas cores dos inputs gerais */
+            background-color: var(--input-bg); 
+            color: var(--text-color);
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Gerador de Script de Atendimento</h1>
+    <h1>TRIAGEM-TORRE</h1>
     <div class="form-group">
         <label for="snOnu">SN ONU:</label>
         <input type="text" id="snOnu">
